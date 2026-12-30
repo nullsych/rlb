@@ -26,6 +26,9 @@ pub struct Config {
     pub listen: SocketAddr,
     pub algorithm: BalanceAlgorithm,
 
+    #[serde(default = "Config::default_tcp_nodelay")]
+    pub tcp_nodelay: bool,
+
     #[serde(rename = "backend")]
     pub backends: Vec<BackendConfig>,
 }
@@ -89,6 +92,14 @@ impl Config {
         }
 
         Ok(())
+    }
+
+    // if no field in .toml -> return true as default
+    pub fn default_tcp_nodelay() -> bool {
+        println!(
+            "'tcp_nodelay' field was not found in .toml, so disabling Nagle's Algo by default"
+        );
+        true
     }
 }
 
